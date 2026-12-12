@@ -6,17 +6,10 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
-  Plus,
-  Trash2,
-  ExternalLink,
   Instagram,
   Linkedin,
-  Facebook,
-  Youtube,
-  Dribbble,
   Globe,
   Mail,
-  Phone,
   Layers,
 } from 'lucide-react';
 import { SiteContent } from '@/lib/types';
@@ -119,15 +112,10 @@ export default function AdminFooterSettingsPage() {
     );
   }
 
-  // Predefined social channels
+  // Only Instagram and LinkedIn channels
   const socialChannels = [
-    { key: 'contact_instagram' as const, label: 'Instagram URL', icon: Instagram, placeholder: 'https://instagram.com/isidigital' },
-    { key: 'contact_linkedin' as const, label: 'LinkedIn URL', icon: Linkedin, placeholder: 'https://linkedin.com/company/isi' },
-    { key: 'contact_facebook' as const, label: 'Facebook URL', icon: Facebook, placeholder: 'https://facebook.com/isistudio' },
-    { key: 'contact_youtube' as const, label: 'YouTube URL', icon: Youtube, placeholder: 'https://youtube.com/@isistudio' },
-    { key: 'contact_pinterest' as const, label: 'Pinterest URL', icon: Globe, placeholder: 'https://pinterest.com/isistudio' },
-    { key: 'contact_behance' as const, label: 'Behance URL', icon: Globe, placeholder: 'https://behance.net/isistudio' },
-    { key: 'contact_dribbble' as const, label: 'Dribbble URL', icon: Dribbble, placeholder: 'https://dribbble.com/isistudio' },
+    { key: 'contact_instagram' as const, label: 'Instagram URL', icon: Instagram, placeholder: 'https://www.instagram.com/infinity.smart.india?hvrq=aDZ0Z2c0a3Nyb2E2' },
+    { key: 'contact_linkedin' as const, label: 'LinkedIn URL', icon: Linkedin, placeholder: 'https://www.linkedin.com/company/infinity-smart-india-digital-solutions/' },
   ];
 
   return (
@@ -263,76 +251,6 @@ export default function AdminFooterSettingsPage() {
                 </div>
               );
             })}
-          </div>
-
-          {/* Add Additional Custom Social Channels */}
-          <div className="pt-4 border-t border-gray-100 space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono uppercase tracking-wider text-gray-700 font-bold">
-                Additional Custom Social Platforms
-              </span>
-              <span className="text-[11px] font-mono text-gray-400">
-                Extend with any new platform in the future
-              </span>
-            </div>
-
-            {/* List of Custom Added Socials */}
-            {customSocials.length > 0 && (
-              <div className="space-y-2">
-                {customSocials.map((cs, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200 text-xs font-mono"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-gray-900">{cs.name}:</span>
-                      <a
-                        href={cs.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-accent truncate max-w-xs hover:underline"
-                      >
-                        {cs.url}
-                      </a>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleRemoveCustomSocial(idx)}
-                      className="p-1 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors"
-                      title="Remove custom link"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Input to Add New Custom Social */}
-            <div className="flex flex-col sm:flex-row gap-3">
-              <input
-                type="text"
-                placeholder="Platform Name (e.g. Threads, TikTok)"
-                value={newPlatformName}
-                onChange={(e) => setNewPlatformName(e.target.value)}
-                className="sm:w-1/3 px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-sans focus:bg-white focus:outline-none focus:border-accent"
-              />
-              <input
-                type="url"
-                placeholder="Profile URL (https://...)"
-                value={newPlatformUrl}
-                onChange={(e) => setNewPlatformUrl(e.target.value)}
-                className="flex-1 px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-sans focus:bg-white focus:outline-none focus:border-accent"
-              />
-              <button
-                type="button"
-                onClick={handleAddCustomSocial}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-gray-900 hover:bg-accent text-white text-xs font-mono font-semibold rounded-xl transition-colors whitespace-nowrap"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Platform</span>
-              </button>
-            </div>
           </div>
         </div>
 

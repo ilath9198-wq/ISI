@@ -244,36 +244,12 @@ export default function AdminContentPage() {
 
             <div>
               <label className="block text-xs font-mono uppercase tracking-wider text-gray-600 font-semibold mb-1.5">
-                Twitter / X URL
-              </label>
-              <input
-                type="url"
-                value={content.contact_twitter}
-                onChange={(e) => handleChange('contact_twitter', e.target.value)}
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-sans focus:bg-white focus:outline-none focus:border-accent"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-gray-600 font-semibold mb-1.5">
                 Instagram URL
               </label>
               <input
                 type="url"
                 value={content.contact_instagram}
                 onChange={(e) => handleChange('contact_instagram', e.target.value)}
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-sans focus:bg-white focus:outline-none focus:border-accent"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-gray-600 font-semibold mb-1.5">
-                GitHub Repository URL
-              </label>
-              <input
-                type="url"
-                value={content.contact_github}
-                onChange={(e) => handleChange('contact_github', e.target.value)}
                 className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-sans focus:bg-white focus:outline-none focus:border-accent"
               />
             </div>

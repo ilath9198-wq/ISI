@@ -8,14 +8,8 @@ import {
   ArrowUp,
   Instagram,
   Linkedin,
-  Facebook,
-  Youtube,
-  Dribbble,
-  Twitter,
-  Github,
   Mail,
   Phone,
-  Globe,
 } from 'lucide-react';
 import { SiteContent } from '@/lib/types';
 
@@ -23,52 +17,13 @@ interface FooterProps {
   content?: SiteContent;
 }
 
-// Custom crisp SVG for Behance
-function BehanceIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <path d="M3 8h5.5a2.5 2.5 0 0 1 0 5H3V8Z" />
-      <path d="M3 13h6a2.5 2.5 0 0 1 0 5H3v-5Z" />
-      <path d="M14 13h7a3.5 3.5 0 1 0-7 0v1a3.5 3.5 0 0 0 7 0" />
-      <path d="M15 9h5" />
-    </svg>
-  );
-}
-
-// Custom crisp SVG for Pinterest
-function PinterestIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-    >
-      <line x1="12" y1="9" x2="12" y2="21" />
-      <path d="M8 12a4 4 0 1 1 8 0c0 3-2 5.5-5 5.5-1.5 0-2.5-.8-2.5-.8" />
-      <circle cx="12" cy="12" r="10" />
-    </svg>
-  );
-}
-
 export default function Footer({ content }: FooterProps) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Build the list of active social links conditionally (only non-empty URLs)
-  const socialItems = [
+  // Only Instagram and LinkedIn social links
+  const allSocials = [
     {
       name: 'Instagram',
       url: content?.contact_instagram?.trim(),
@@ -79,67 +34,7 @@ export default function Footer({ content }: FooterProps) {
       url: content?.contact_linkedin?.trim(),
       icon: Linkedin,
     },
-    {
-      name: 'Facebook',
-      url: content?.contact_facebook?.trim(),
-      icon: Facebook,
-    },
-    {
-      name: 'YouTube',
-      url: content?.contact_youtube?.trim(),
-      icon: Youtube,
-    },
-    {
-      name: 'Pinterest',
-      url: content?.contact_pinterest?.trim(),
-      icon: PinterestIcon,
-    },
-    {
-      name: 'Behance',
-      url: content?.contact_behance?.trim(),
-      icon: BehanceIcon,
-    },
-    {
-      name: 'Dribbble',
-      url: content?.contact_dribbble?.trim(),
-      icon: Dribbble,
-    },
-    {
-      name: 'Twitter',
-      url: content?.contact_twitter?.trim(),
-      icon: Twitter,
-    },
-    {
-      name: 'GitHub',
-      url: content?.contact_github?.trim(),
-      icon: Github,
-    },
   ].filter((item) => Boolean(item.url));
-
-  // Safely parse custom socials whether it's an array or a JSON string
-  let parsedCustomSocials: Array<{ name: string; url: string }> = [];
-  if (Array.isArray(content?.custom_socials)) {
-    parsedCustomSocials = content.custom_socials;
-  } else if (typeof content?.custom_socials === 'string') {
-    try {
-      const parsed = JSON.parse(content.custom_socials);
-      if (Array.isArray(parsed)) {
-        parsedCustomSocials = parsed;
-      }
-    } catch {
-      parsedCustomSocials = [];
-    }
-  }
-
-  const customItems = parsedCustomSocials
-    .filter((c) => Boolean(c?.url?.trim()))
-    .map((c) => ({
-      name: c.name,
-      url: c.url.trim(),
-      icon: Globe,
-    }));
-
-  const allSocials = [...socialItems, ...customItems];
 
   const email = content?.contact_email?.trim();
   const phone = content?.contact_phone?.trim();

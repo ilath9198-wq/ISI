@@ -7,13 +7,7 @@ import {
   ArrowUpRight,
   MessageSquare,
   Linkedin,
-  Twitter,
   Instagram,
-  Github,
-  Facebook,
-  Youtube,
-  Dribbble,
-  Globe,
 } from 'lucide-react';
 import { SiteContent } from '@/lib/types';
 
@@ -28,11 +22,6 @@ export default function ContactSection({ content }: Props) {
   const socialLinks = [
     { name: 'Instagram', url: content?.contact_instagram?.trim(), icon: Instagram },
     { name: 'LinkedIn', url: content?.contact_linkedin?.trim(), icon: Linkedin },
-    { name: 'Facebook', url: content?.contact_facebook?.trim(), icon: Facebook },
-    { name: 'YouTube', url: content?.contact_youtube?.trim(), icon: Youtube },
-    { name: 'Dribbble', url: content?.contact_dribbble?.trim(), icon: Dribbble },
-    { name: 'Twitter', url: content?.contact_twitter?.trim(), icon: Twitter },
-    { name: 'GitHub', url: content?.contact_github?.trim(), icon: Github },
   ].filter((s) => Boolean(s.url));
 
   return (
@@ -100,7 +89,7 @@ export default function ContactSection({ content }: Props) {
             {socialLinks.length > 0 && (
               <div className="pt-4 border-t border-white/10">
                 <span className="text-[11px] font-mono text-gray-400 uppercase tracking-widest block mb-3">
-                  SOCIAL & REPOSITORIES
+                  SOCIAL PROFILES
                 </span>
                 <div className="flex items-center gap-3 flex-wrap">
                   {socialLinks.map((s) => {

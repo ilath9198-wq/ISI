@@ -167,7 +167,7 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
   contact_linkedin: 'https://www.linkedin.com/company/infinity-smart-india-digital-solutions/',
   contact_twitter: '',
   contact_instagram: 'https://www.instagram.com/infinity.smart.india?hvrq=aDZ0Z2c0a3Nyb2E2',
-  contact_github: 'https://github.com/ilath9198-wq/ISI',
+  contact_github: '',
   contact_facebook: '',
   contact_youtube: '',
   contact_pinterest: '',
