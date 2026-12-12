@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, ExternalLink, Globe, Sparkles } from 'lucide-react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { IndustryCategory } from '@/lib/types';
 
 interface Props {
@@ -14,31 +14,19 @@ export default function IndustryCategories({ categories }: Props) {
   const sortedCategories = [...categories].sort((a, b) => a.display_order - b.display_order);
 
   return (
-    <section id="industries" className="py-24 sm:py-32 bg-[#F8FAFC] border-b border-gray-200/80">
+    <section id="industries" className="py-20 sm:py-28 bg-[#F8FAFC] border-b border-gray-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          {/* Visible Small Label Above Heading */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-accent text-[11px] font-mono uppercase tracking-widest font-semibold mb-4 shadow-2xs">
-            <Globe className="w-3.5 h-3.5" />
-            <span>11 INDUSTRY-SPECIFIC WEBSITE DEMOS</span>
-          </div>
-
-          {/* Section Heading */}
+        <div className="max-w-3xl mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-5xl font-black text-ink tracking-tight leading-tight">
-            Explore Website Demos by Industry.{' '}
-            <span className="text-gray-400 font-light block sm:inline">
-              See What&apos;s Possible for Your Business.
-            </span>
+            Explore Website Demos by Industry
           </h2>
         </div>
 
         {/* ONE CONSISTENT SYSTEM: Premium Editorial 3-Column Portfolio Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-9">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-9">
           {sortedCategories.map((cat, idx) => {
-            // Formatted 01 to 11 index
-            const displayNum = String(idx + 1).padStart(2, '0');
-            const cleanUrl = cat.live_url.replace('https://', '').replace(/\/$/, '');
+            const demoNumber = idx + 1;
 
             return (
               <a
@@ -46,25 +34,24 @@ export default function IndustryCategories({ categories }: Props) {
                 href={cat.live_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between bg-white rounded-2xl border border-gray-200/80 overflow-hidden shadow-card hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1.5 relative focus:outline-none focus:ring-2 focus:ring-accent"
+                className="group flex flex-col justify-between bg-gradient-to-br from-white via-[#F3F6FC] to-[#E9EFFB] rounded-2xl border border-slate-200/90 overflow-hidden shadow-[0_8px_24px_-6px_rgba(15,23,42,0.08)] hover:shadow-2xl hover:border-blue-300/80 transition-all duration-300 transform hover:-translate-y-1.5 relative focus:outline-none focus:ring-2 focus:ring-accent"
               >
                 <div>
-                  {/* Browser-Window Top Bar Frame */}
-                  <div className="browser-header px-4 py-3 bg-gray-50/90 border-b border-gray-200/70 flex items-center justify-between">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-                    </div>
-                    <div className="truncate max-w-[210px] text-[10px] font-mono text-gray-500 bg-white px-2.5 py-0.5 rounded border border-gray-200/90 flex items-center gap-1.5 shadow-2xs">
-                      <Globe className="w-2.5 h-2.5 text-gray-400 shrink-0" />
-                      <span className="truncate">{cleanUrl}</span>
-                    </div>
-                    <ExternalLink className="w-3.5 h-3.5 text-gray-400 group-hover:text-accent transition-colors" />
+                  {/* Card Top Bar */}
+                  <div className="px-5 py-3 bg-gradient-to-r from-[#EEF3FB] to-[#E5ECF9] border-b border-slate-200/80 flex items-center justify-between">
+                    <span className="font-mono text-xs font-black text-accent tracking-wider uppercase">
+                      Demo {demoNumber}
+                    </span>
+                    <span
+                      className="w-7 h-7 rounded-lg bg-white/95 border border-slate-200/90 text-slate-600 group-hover:bg-accent group-hover:border-accent group-hover:text-white flex items-center justify-center transition-all shadow-2xs"
+                      aria-hidden="true"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </span>
                   </div>
 
                   {/* Large Website Preview Mockup Image */}
-                  <div className="relative w-full aspect-[16/10] overflow-hidden bg-gray-100">
+                  <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
                     <Image
                       src={cat.preview_image}
                       alt={`${cat.name} — Website Demo Preview`}
@@ -77,11 +64,8 @@ export default function IndustryCategories({ categories }: Props) {
 
                   {/* Card Content & Details */}
                   <div className="p-6">
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="font-mono text-xs font-black text-accent tracking-wider uppercase">
-                        DEMO {displayNum}
-                      </span>
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full font-semibold">
+                    <div className="mb-2.5">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full font-semibold">
                         Live Demo
                       </span>
                     </div>
@@ -93,7 +77,7 @@ export default function IndustryCategories({ categories }: Props) {
                 </div>
 
                 {/* Card Action Footer — Highlighted Explore Live Demo Button */}
-                <div className="px-6 py-4 bg-gray-50/70 border-t border-gray-100">
+                <div className="px-6 py-4 bg-gradient-to-r from-[#EEF3FB]/90 to-[#E5ECF9]/90 border-t border-slate-200/70">
                   <div className="w-full px-4 py-2.5 rounded-xl bg-accent group-hover:bg-accent-hover text-white flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider shadow-sm group-hover:shadow-md transition-all duration-200">
                     <span>Explore Live Demo</span>
                     <span className="w-6 h-6 rounded-full bg-white/20 group-hover:bg-white text-white group-hover:text-accent flex items-center justify-center transition-all duration-200">
