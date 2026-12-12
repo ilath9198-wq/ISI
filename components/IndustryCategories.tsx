@@ -89,19 +89,17 @@ export default function IndustryCategories({ categories }: Props) {
                     <h3 className="font-bold text-xl text-gray-900 group-hover:text-accent transition-colors leading-snug tracking-tight">
                       {cat.name}
                     </h3>
-
-                    <p className="text-xs sm:text-sm text-gray-600 mt-2.5 line-clamp-2 leading-relaxed font-normal">
-                      {cat.subtitle}
-                    </p>
                   </div>
                 </div>
 
-                {/* Card Action Footer */}
-                <div className="px-6 py-4 bg-gray-50/50 border-t border-gray-100 flex items-center justify-between text-xs font-mono font-bold text-gray-700 group-hover:text-accent group-hover:bg-blue-50/30 transition-colors">
-                  <span>Explore Live Demo</span>
-                  <span className="w-7 h-7 rounded-full bg-white border border-gray-200/80 group-hover:bg-accent group-hover:border-accent text-gray-700 group-hover:text-white flex items-center justify-center transition-all duration-200 shadow-2xs">
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </span>
+                {/* Card Action Footer — Highlighted Explore Live Demo Button */}
+                <div className="px-6 py-4 bg-gray-50/70 border-t border-gray-100">
+                  <div className="w-full px-4 py-2.5 rounded-xl bg-accent group-hover:bg-accent-hover text-white flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider shadow-sm group-hover:shadow-md transition-all duration-200">
+                    <span>Explore Live Demo</span>
+                    <span className="w-6 h-6 rounded-full bg-white/20 group-hover:bg-white text-white group-hover:text-accent flex items-center justify-center transition-all duration-200">
+                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </div>
                 </div>
               </a>
             );

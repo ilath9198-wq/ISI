@@ -22,9 +22,8 @@ interface Props {
 }
 
 export default function ContactSection({ content }: Props) {
-  const email = content?.contact_email || 'hello@isidigital.studio';
-  const phone = content?.contact_phone || '+91 98765 43210';
-  const secondaryPhone = content?.contact_secondary_phone;
+  const email = content?.contact_email || 'infinitysmartindia.support@gmail.com';
+  const phone = content?.contact_phone || '9773900520';
 
   const socialLinks = [
     { name: 'Instagram', url: content?.contact_instagram?.trim(), icon: Instagram },
@@ -96,15 +95,6 @@ export default function ContactSection({ content }: Props) {
                 <Phone className="w-5 h-5 text-accent shrink-0" />
                 <span>{phone}</span>
               </a>
-              {secondaryPhone && (
-                <a
-                  href={`tel:${secondaryPhone.replace(/\s+/g, '')}`}
-                  className="text-sm font-mono text-gray-400 hover:text-white transition-colors flex items-center gap-2 mt-2"
-                >
-                  <Phone className="w-3.5 h-3.5 text-accent shrink-0" />
-                  <span>{secondaryPhone}</span>
-                </a>
-              )}
             </div>
 
             {socialLinks.length > 0 && (

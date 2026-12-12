@@ -25,8 +25,8 @@ export default function ClientProjects({ projects }: Props) {
           </h2>
         </div>
 
-        {/* Compact, Highly Mobile-Friendly Cards Grid (2 Projects) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-4xl">
+        {/* Compact, Highly Mobile-Friendly Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {projects.map((proj) => {
             const cleanUrl = proj.live_url.replace('https://', '').replace(/\/$/, '');
 

@@ -29,7 +29,6 @@ export async function PUT(req: NextRequest) {
       'about_description',
       'contact_email',
       'contact_phone',
-      'contact_secondary_phone',
       'contact_linkedin',
       'contact_twitter',
       'contact_instagram',

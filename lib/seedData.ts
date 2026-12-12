@@ -145,6 +145,16 @@ export const INITIAL_CLIENT_PROJECTS: ClientProject[] = [
     is_published: true,
     tags: ['Curated E-Commerce', 'Cosmic Tech Bazaar', 'Marketplace'],
   },
+  {
+    id: 'proj-03',
+    name: 'Kasol Tea',
+    description: 'Premium Himalayan teas and botanical wellness blends e-commerce storefront from Kasol, Himachal Pradesh.',
+    live_url: 'https://www.kasoltea.com/',
+    preview_image: '/images/previews/client-03-kasol-tea.png',
+    display_order: 3,
+    is_published: true,
+    tags: ['Himalayan Teas', 'D2C E-Commerce', 'Wellness Brand'],
+  },
 ];
 
 export const INITIAL_SITE_CONTENT: SiteContent = {
@@ -152,12 +162,11 @@ export const INITIAL_SITE_CONTENT: SiteContent = {
   hero_description: 'We design and develop thoughtful digital experiences for businesses across industries. Explore our website concepts and see what your business could look like online.',
   about_headline: 'Thoughtful Websites. Built Around Your Business.',
   about_description: 'At ISI, we believe every business deserves a digital presence that reflects its identity. We create modern, functional and visually engaging websites designed to help businesses present themselves professionally online.',
-  contact_email: 'hello@isidigital.studio',
-  contact_phone: '+91 98765 43210',
-  contact_secondary_phone: '',
-  contact_linkedin: 'https://linkedin.com',
+  contact_email: 'infinitysmartindia.support@gmail.com',
+  contact_phone: '9773900520',
+  contact_linkedin: 'https://www.linkedin.com/company/infinity-smart-india-digital-solutions/',
   contact_twitter: '',
-  contact_instagram: 'https://instagram.com',
+  contact_instagram: 'https://www.instagram.com/infinity.smart.india?hvrq=aDZ0Z2c0a3Nyb2E2',
   contact_github: 'https://github.com/ilath9198-wq/ISI',
   contact_facebook: '',
   contact_youtube: '',

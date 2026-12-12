@@ -43,7 +43,6 @@ export interface SiteContent {
   about_description: string;
   contact_email: string;
   contact_phone: string;
-  contact_secondary_phone?: string;
   contact_linkedin?: string;
   contact_twitter?: string;
   contact_instagram?: string;

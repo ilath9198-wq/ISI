@@ -207,25 +207,9 @@ export default function AdminFooterSettingsPage() {
                 required
                 value={content.contact_phone}
                 onChange={(e) => handleChange('contact_phone', e.target.value)}
-                placeholder="+91 98765 43210"
+                placeholder="9773900520"
                 className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-sans focus:bg-white focus:outline-none focus:border-accent"
               />
-            </div>
-
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-mono uppercase tracking-wider text-gray-600 font-semibold mb-1.5">
-                Optional Secondary Contact Number
-              </label>
-              <input
-                type="text"
-                value={content.contact_secondary_phone || ''}
-                onChange={(e) => handleChange('contact_secondary_phone', e.target.value)}
-                placeholder="+91 91234 56789 (Optional)"
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-sans focus:bg-white focus:outline-none focus:border-accent"
-              />
-              <span className="text-[11px] text-gray-400 font-mono mt-1 block">
-                Leave empty if only one contact number should be displayed.
-              </span>
             </div>
           </div>
         </div>

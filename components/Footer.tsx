@@ -143,7 +143,6 @@ export default function Footer({ content }: FooterProps) {
 
   const email = content?.contact_email?.trim();
   const phone = content?.contact_phone?.trim();
-  const secondaryPhone = content?.contact_secondary_phone?.trim();
   const tagline = content?.footer_tagline?.trim() || 'Web Development Portfolio & Client Acquisition';
   const rawCopyright = content?.footer_copyright?.trim() || 'ISI Studio. All rights reserved.';
   const displayCopyright = rawCopyright.startsWith('©')
@@ -220,16 +219,6 @@ export default function Footer({ content }: FooterProps) {
               >
                 <Phone className="w-3.5 h-3.5 text-accent" />
                 <span>{phone}</span>
-              </a>
-            )}
-
-            {secondaryPhone && (
-              <a
-                href={`tel:${secondaryPhone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-2 hover:text-white transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-accent" />
-                <span>{secondaryPhone}</span>
               </a>
             )}
 
