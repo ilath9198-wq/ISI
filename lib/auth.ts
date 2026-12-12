@@ -5,17 +5,16 @@ import { cookies } from 'next/headers';
 const JWT_SECRET_STRING = process.env.ADMIN_JWT_SECRET || 'isi_secure_admin_jwt_secret_key_2026_xyz987';
 const secretKey = new TextEncoder().encode(JWT_SECRET_STRING);
 
-const DEFAULT_ADMIN_USER = process.env.ADMIN_DEFAULT_USER || 'admin';
-const DEFAULT_ADMIN_PASS = process.env.ADMIN_DEFAULT_PASSWORD || 'isi@2026!secure';
-
 export async function verifyAdminCredentials(
   user: string,
   pass: string
 ): Promise<boolean> {
-  if (user === DEFAULT_ADMIN_USER && pass === DEFAULT_ADMIN_PASS) {
-    return true;
+  const configuredUser = (process.env.ADMIN_DEFAULT_USER || '').trim().toLowerCase();
+  const configuredPass = process.env.ADMIN_DEFAULT_PASSWORD || '';
+  if (!configuredUser || !configuredPass) {
+    return false;
   }
-  return false;
+  return user.trim().toLowerCase() === configuredUser && pass === configuredPass;
 }
 
 export async function createAdminToken(username: string): Promise<string> {

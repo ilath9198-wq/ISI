@@ -3,16 +3,17 @@ import { verifyAdminCredentials, createAdminToken } from '@/lib/auth';
 
 export async function POST(req: NextRequest) {
   try {
-    const { username, password } = await req.json();
+    const { email, username, password } = await req.json();
+    const loginId = String(email || username || '').trim();
 
-    if (!username || !password) {
+    if (!loginId || !password) {
       return NextResponse.json(
-        { error: 'Username and password are required.' },
+        { error: 'Email and password are required.' },
         { status: 400 }
       );
     }
 
-    const isValid = await verifyAdminCredentials(username, password);
+    const isValid = await verifyAdminCredentials(loginId, String(password));
     if (!isValid) {
       return NextResponse.json(
         { error: 'Invalid admin credentials.' },
@@ -20,11 +21,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const token = await createAdminToken(username);
+    const token = await createAdminToken(loginId);
     const response = NextResponse.json({
       success: true,
       message: 'Login successful.',
-      username,
+      username: loginId,
     });
 
     response.cookies.set({
